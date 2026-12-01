@@ -443,21 +443,18 @@ const PriceList = () => {
       <style dangerouslySetInnerHTML={{
         __html: `
         @media print {
-          /* Hide all screen elements */
-          body * {
-            visibility: hidden !important;
+          /* Hide all screen elements without taking layout space */
+          .no-print {
+            display: none !important;
           }
-          
-          /* Show print container elements */
+
           .price-list-print-container, .price-list-print-container * {
             visibility: visible !important;
           }
 
           .price-list-print-container {
             display: block !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
+            position: relative !important;
             width: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
@@ -478,6 +475,10 @@ const PriceList = () => {
             position: relative !important;
             font-family: 'Arial', sans-serif !important;
             color: black !important;
+          }
+
+          .print-page:last-child {
+            page-break-after: auto !important;
           }
 
           .print-header-table {
@@ -513,7 +514,7 @@ const PriceList = () => {
             padding: 2px 5px !important;
             font-size: 10px !important;
             color: black !important;
-            height: 21px !important;
+            height: 19px !important;
             box-sizing: border-box !important;
             vertical-align: middle !important;
           }
@@ -525,7 +526,7 @@ const PriceList = () => {
           }
 
           .print-main-table td.category-row {
-            height: 24px !important;
+            height: 22px !important;
             font-size: 11px !important;
             font-weight: bold !important;
             text-align: center !important;
@@ -542,7 +543,7 @@ const PriceList = () => {
         }
       `}} />
 
-      <div className="flex flex-col min-h-screen pb-16">
+      <div className="flex flex-col min-h-screen pb-16 no-print">
         <PageHeader
           title="Price List"
           subtitle="MANAGE ITEM PRICE LIST"
