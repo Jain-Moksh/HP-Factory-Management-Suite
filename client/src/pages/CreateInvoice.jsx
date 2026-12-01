@@ -113,7 +113,7 @@ const CreateInvoice = () => {
     packing: '',
     extraDiscountPercent: '',
     extraDiscountAmount: '',
-    adjustmentPercent: '6',
+    adjustmentPercent: '',
     adjustmentAmount: '',
     roundOff: ''
   });
