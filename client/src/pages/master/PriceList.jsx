@@ -443,7 +443,12 @@ const PriceList = () => {
       <style dangerouslySetInnerHTML={{
         __html: `
         @media print {
-          /* Hide all screen elements without taking layout space */
+          /* Hide all screen elements */
+          body * {
+            visibility: hidden !important;
+          }
+
+          /* Collapse screen-only list so it takes zero page height */
           .no-print {
             display: none !important;
           }
@@ -454,7 +459,9 @@ const PriceList = () => {
 
           .price-list-print-container {
             display: block !important;
-            position: relative !important;
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
             width: 210mm !important;
             margin: 0 !important;
             padding: 0 !important;
